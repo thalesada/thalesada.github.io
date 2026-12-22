@@ -94,6 +94,27 @@
     </div>
   </section>
 
+  <section class="section" id="lyratools">
+    <h2>LYRAtools</h2>
+    <div class="body">
+      <p>LYRAtools is a Python package for analysing LYRA and AREPO simulations. It reads snapshots and group catalogues directly with h5py, loading only the particles and fields you ask for. Particle data come in physical units, and derived quantities are computed when you first use them.</p>
+      <p>It bundles the routines I use for LYRA papers: star formation histories, radial profiles, gas flows, chemistry, photometry, dark matter and time series across snapshots. It's open source under the MIT licence and needs Python 3.10 or newer.</p>
+<pre><code>git clone https://github.com/thalesada/lyratools.git
+cd lyratools
+pip install -e .</code></pre>
+<pre><code>import lyratools as lt
+
+halo = lt.load_halo("output/snapdir_039", halo_id=0)
+inner = halo.within(2.0)    # everything within 2 kpc
+t, sfr = lt.sfh.sfh(inner.stars.tform, inner.stars.m_init, dt=10)</code></pre>
+      <p>If you use LYRAtools, please cite <a href="https://arxiv.org/abs/2010.07311">Gutcke et al. 2021</a>.</p>
+      <div class="button-row">
+        <a class="button" href="https://lyratools.readthedocs.io/">Read the documentation</a>
+        <a class="button" href="https://github.com/thalesada/lyratools">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <h2>Papers</h2>
     <div class="body">
